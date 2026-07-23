@@ -149,6 +149,16 @@ ul li {
     color: #ffffff;
 }
 
+.hero-phone {
+    text-align: center;
+    margin: 0 0 16px;
+    font-size: 1rem;
+}
+.hero-phone a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
 .hero-image {
     width: 100%; /* Ensure it scales with container */
     max-width: 600px; /* Match #intro max-width for consistency */

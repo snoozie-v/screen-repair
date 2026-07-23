@@ -101,9 +101,11 @@ const regionLabels = {
   shakopee: 'Shakopee',
   'prior-lake': 'Prior Lake',
   savage: 'Savage',
-  carlos: 'Carlos/Alexandria',
   main: 'South Metro (general)'
 };
+
+// Ron handles jobs going forward — he gets every new lead alongside the admin
+const LEAD_NOTIFY_EMAIL = 'ronlewis1965@yahoo.com';
 
 // --- Email helpers ---
 
@@ -158,14 +160,10 @@ async function sendAdminNotification(lead, isInsert) {
   const { name, email, phone_number, street_address, city, zipcode, service_type, job_description, region } = lead;
   const serviceLabel = serviceLabels[service_type] || service_type || '—';
   const regionLabel = regionLabels[region] || region || 'Unknown';
-  const adminEmail = (region === 'carlos' && process.env.CARLOS_ADMIN_EMAIL)
-    ? process.env.CARLOS_ADMIN_EMAIL
-    : process.env.ADMIN_EMAIL;
-
   try {
     await transporter.sendMail({
       from: process.env.SMTP_USER,
-      to: adminEmail,
+      to: [process.env.ADMIN_EMAIL, LEAD_NOTIFY_EMAIL],
       subject: isInsert === 'passed' ? `Lead passed — no contractors available: ${name} — ${serviceLabel} (${city})` : isInsert ? `New lead: ${name} — ${serviceLabel} (${city})` : `Updated lead: ${name} — ${serviceLabel} (${city})`,
       html: `
         <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
