@@ -365,6 +365,47 @@ ul li {
     margin: -12px auto 20px;
 }
 
+/* Pricing box — on-page price/discount trust signal */
+.pricing-box {
+    border: 1px solid #cfe0f5;
+    border-radius: 12px;
+    background-color: #f0f8ff;
+    padding: 16px 20px;
+    margin: 0 auto 24px;
+    max-width: 75%;
+    text-align: left;
+}
+
+.pricing-box p {
+    text-align: left;
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    max-width: 100%;
+}
+
+.pricing-box ul {
+    margin: 0;
+    padding-left: 1em;
+    list-style-type: disc;
+}
+
+.pricing-box ul li {
+    font-size: 0.92rem;
+    color: #444;
+    margin-bottom: 4px;
+    padding-left: 0;
+}
+
+.pricing-box ul li::before {
+    content: none;
+}
+
+@media screen and (max-width: 768px) {
+    .pricing-box {
+        max-width: 100%;
+    }
+}
+
 @media screen and (max-width: 768px) {
     .quick-answer {
         max-width: 100%;
